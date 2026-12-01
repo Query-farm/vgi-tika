@@ -48,10 +48,12 @@ ATTACH 'tika' AS tika (
   LOCATION 'oci://ghcr.io/query-farm/vgi-tika:0.5.0'
 );
 
--- Extract the plain-text body and detected media type from a single document.
+-- Extract the plain-text body and detected media type from a single
+-- document.
 SELECT content, mime FROM tika.main.extract_text('A plain-text body.'::BLOB);
 
--- Read a document's media type and page count without extracting its body text.
+-- Read a document's media type and page count without extracting its body
+-- text.
 SELECT mime, n_pages FROM tika.main.metadata('Some document bytes.'::BLOB);
 
 -- Detect the media (MIME) type of a document from its raw bytes.
