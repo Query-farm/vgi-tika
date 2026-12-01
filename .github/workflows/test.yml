@@ -3,7 +3,9 @@ name: test
 on:
   push:
     branches: [main]
+    paths-ignore: [README.md]
   pull_request:
+    paths-ignore: [README.md]
   workflow_dispatch:
   # Reusable by the Docker publish workflow (docker-publish.yml) so an image is
   # only ever built after this full unit + vgi-extension integration suite passes.
